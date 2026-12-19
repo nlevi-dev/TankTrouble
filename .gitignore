@@ -1,0 +1,12 @@
+/node_modules/
+/build/
+/.local/
+*.log
+.DS_Store
+.env
+.env.*
+/dist/
+
+# Local source movies and generated resources must stay out of distribution.
+*.[sS][wW][fF]
+/src/assets/

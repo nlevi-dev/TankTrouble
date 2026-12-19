@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unofficial native WebAssembly preservation port of TankTrouble Classic. Original game by Sublab Games and its creators.">
+  <title>TankTrouble Classic</title>
+  <link rel="icon" href="https://classic.tanktrouble.com/favicon.ico">
+  <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="menu" aria-label="Classic site navigation"></div>
+<div id="content" class="gameTab">
+ <div id="TankTrouble">
+  <div class="stage-wrap">
+    <canvas id="game" width="712" height="490" tabindex="0" aria-label="TankTrouble playing field. ESDF and Q, arrows and M, or mouse and click depending on mode."></canvas>
+    <section id="game-menu" aria-label="Choose a game" hidden>
+      <div class="menu-title">TANK<span>TROUBLE</span></div>
+      <div class="mode-buttons">
+        <button class="mode" data-mode="1">1 PLAYER<small>VS. LAIKA</small></button>
+        <button class="mode" data-mode="2">2 PLAYERS<small>ON THIS COMPUTER</small></button>
+        <button class="mode" data-mode="3">3 PLAYERS<small>ON THIS COMPUTER</small></button>
+      </div>
+      <p class="menu-hint">Beware of your own ricochets.</p>
+    </section>
+    <section id="joining" aria-label="Players join with their fire controls" hidden></section>
+    <button class="stage-icon" id="stage-settings" aria-label="Game settings"><img src="assets/interface/settings-1.svg" alt=""></button>
+    <button class="stage-icon" id="stage-sound" aria-label="Toggle sound"><img src="assets/interface/sound-2.svg" alt=""></button>
+    <div id="settings-blank" class="settings-blank" hidden></div>
+<dialog id="settings-dialog" class="classic-dialog" aria-labelledby="settings-title">
+ <form id="settings-form" autocomplete="off">
+  <h2 id="settings-title" class="sr-only">Game settings</h2>
+  <input name="bullets" type="hidden" value="5"><input name="crates" type="hidden" value="3"><input name="frequency" type="hidden" value="1">
+  <label><input type="checkbox" name="weapon" value="1" checked>Laser</label>
+  <label><input type="checkbox" name="weapon" value="2" checked>Frag bomb</label>
+  <label><input type="checkbox" name="weapon" value="3" checked>Gatling gun</label>
+  <label><input type="checkbox" name="weapon" value="4" checked>Homing missile</label>
+  <label><input type="checkbox" name="weapon" value="5" checked>Death ray</label>
+  <label><input type="checkbox" name="weapon" value="6" checked>Booby traps</label>
+  <label><input type="checkbox" name="weapon" value="7" checked>RC missile</label>
+  <label><input name="mouse" type="checkbox">More fair mouse control</label>
+  <label><input name="smooth" type="checkbox" checked>Smooth collisions</label>
+  <button class="classic-play" type="submit" aria-label="Play">PLAY</button>
+  <button class="classic-defaults" id="defaults" type="button" aria-label="Defaults">Defaults</button>
+ </form>
+</dialog>
+    <section id="setup" aria-labelledby="file-name" hidden>
+      <div class="setup-content">
+        <div class="progress" role="status"></div>
+        <progress max="5" value="0" aria-label="Files verified"></progress>
+        <h2 id="file-name" tabindex="-1"></h2>
+        <p>Download from classic.tanktrouble.com, then select the saved file below. If a new tab opens, right-click the download link and choose “Save link as…”.</p>
+        <a target="_blank" rel="noopener noreferrer"></a>
+        <label>Choose file or drop it here<input type="file" accept=".swf,application/x-shockwave-flash,application/vnd.adobe.flash.movie"></label>
+        <div role="alert"></div>
+        <p class="storage">Files stay in this browser for next time. Nothing is uploaded.</p>
+      </div>
+    </section>
+    <div id="loading" class="loading" role="status">Loading WebAssembly…</div>
+  </div>
+ </div>
+ <div id="copyright">Copyright <a href="https://sublabgames.com/" target="_blank" rel="noopener">Sublab Games</a> 2007</div>
+ <div class="preservation">Unofficial preservation · <a href="https://github.com/nlevi-dev/TankTrouble" target="_blank" rel="noopener">GitHub</a></div>
+ <p id="status" class="sr-only" role="status">Choose a game to begin.</p>
+</div>
+
+<script src="site.js" type="module"></script>
+</body>
+</html>
